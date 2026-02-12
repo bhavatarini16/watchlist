@@ -1,0 +1,69 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T17:08:34.715Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Extend repo documentation with a complete API reference and local testing guide for the existing Motoko canister methods that correspond to the requested features (authentication via Internet Identity, watchlist, favourites, recently watched, trailer tracking), including step-by-step instructions to run locally and test calls.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/docs/API_REFERENCE.md",
+          "frontend/docs/LOCAL_TESTING.md",
+          "frontend/docs/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/docs/API_REFERENCE.md",
+          "frontend/docs/LOCAL_TESTING.md",
+          "frontend/docs/README.md"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Implement durable ‘database-like’ persistence for user profiles and user lists in the Motoko backend by moving in-memory Maps to stable storage with safe upgrade support, so watchlist/favourites/recently watched data persists across canister upgrades.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Add a documentation section that explicitly explains the project’s actual backend and data persistence model on the Internet Computer (Motoko canister + stable storage) and clarifies that Java Spring Boot/MySQL/Google OAuth/JWT are not part of this codebase.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/docs/README.md"
+        ],
+        "matchedFiles": [
+          "frontend/docs/README.md"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/docs/API_REFERENCE.md",
+    "frontend/docs/LOCAL_TESTING.md",
+    "frontend/docs/README.md",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

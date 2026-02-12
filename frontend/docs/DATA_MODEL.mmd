@@ -1,0 +1,30 @@
+erDiagram
+    USER ||--o{ WATCHLIST : has
+    USER ||--o{ FAVOURITES : has
+    USER ||--o{ RECENTLY_WATCHED : has
+    USER ||--|| USER_PROFILE : has
+    
+    USER {
+        Principal principal PK
+    }
+    
+    USER_PROFILE {
+        Principal user FK
+        Text name
+    }
+    
+    WATCHLIST {
+        Principal user FK
+        Text tmdbId
+    }
+    
+    FAVOURITES {
+        Principal user FK
+        Text tmdbId
+    }
+    
+    RECENTLY_WATCHED {
+        Principal user FK
+        Text tmdbId
+        Int timestamp
+    }

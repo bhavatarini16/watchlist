@@ -1,0 +1,26 @@
+graph TB
+    subgraph "Frontend (React + TypeScript)"
+        UI[User Interface]
+        TQ[React Query]
+        II[Internet Identity]
+    end
+    
+    subgraph "External APIs"
+        TMDB[TMDB API]
+        YT[YouTube]
+    end
+    
+    subgraph "Internet Computer"
+        BE[Backend Canister<br/>Motoko]
+        AC[Access Control]
+        STORE[Stable Storage]
+    end
+    
+    UI --> TQ
+    TQ --> BE
+    UI --> II
+    II --> BE
+    UI --> TMDB
+    UI --> YT
+    BE --> AC
+    BE --> STORE

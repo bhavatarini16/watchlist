@@ -1,0 +1,45 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-documentation-section-that-explicitly-explains-the-project-s-actual-backend-and-data-persistence-model-on-the-internet-computer-motoko-canister-stable-storage-and-clarifies-that-java-spring-boot-mysql-google-oauth-jwt-are-not-part-of-this-codebase",
+      "featureTitle": "Add a documentation section that explicitly explains the project’s actual backend and data persistence model on the Internet Computer (Motoko canister + stable storage) and clarifies that Java Spring Boot/MySQL/Google OAuth/JWT are not part of this codebase.",
+      "files": [
+        "frontend/docs/README.md"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-extend-repo-documentation-with-a-complete-api-reference-and-local-testing-guide-for-the-existing-motoko-canister-methods-that-correspond-to-the-requested-features-authentication-via-internet-identity-watchlist-favourites-recently-watched-trailer-tracking-including-step-by-step-instructions-to-run-locally-and-test-calls",
+      "featureTitle": "Extend repo documentation with a complete API reference and local testing guide for the existing Motoko canister methods that correspond to the requested features (authentication via Internet Identity, watchlist, favourites, recently watched, trailer tracking), including step-by-step instructions to run locally and test calls.",
+      "files": [
+        "frontend/docs/API_REFERENCE.md",
+        "frontend/docs/LOCAL_TESTING.md",
+        "frontend/docs/README.md"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

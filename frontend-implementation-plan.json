@@ -1,0 +1,49 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "IC (Motoko) backend alignment docs and API testing guide",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Add documentation clarifying the actual Internet Computer Motoko canister backend, stable storage persistence model, and supported authentication; explicitly state Spring Boot/MySQL/Google OAuth/JWT are not part of this repo.",
+      "acceptanceCriteria": [
+        "A new section exists in repo documentation (e.g., frontend/docs/README.md) describing: (1) the Motoko canister backend, (2) Internet Identity authentication, and (3) canister stable storage as the persistence mechanism.",
+        "The documentation clearly states (in English) that Spring Boot, MySQL, Google login, and JWT/OAuth are not implemented/supported in this project and are out of scope for this build."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/docs/README.md",
+          "operation": "modify",
+          "description": "Add a dedicated \"Backend & Persistence Model (Internet Computer)\" section describing: Motoko canister (single backend), stable storage persistence concept, and Internet Identity as the only supported auth mechanism. Explicitly add an \"Out of scope / Not implemented\" subsection stating Spring Boot, MySQL, Google login, and JWT/OAuth are not used in this codebase. Mention that the app’s auth flow follows the selected authorization component’s Internet Identity guidance/patterns. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Extend documentation with an API reference and local testing guide for existing Motoko canister methods (auth via Internet Identity, watchlist, favourites, recently watched, trailer tracking/profile).",
+      "acceptanceCriteria": [
+        "Documentation includes a concise API reference mapping feature concepts to the actual canister methods (e.g., addToWatchlist/removeFromWatchlist/getWatchlist, addToFavourites/removeFromFavourites/getFavourites, markAsWatched/getRecentlyWatched, getCallerUserProfile/saveCallerUserProfile).",
+        "Documentation includes step-by-step local run instructions using DFX (start replica, deploy canisters, obtain canister id).",
+        "Documentation includes at least one concrete example of invoking each key method via dfx (dfx canister call ...) and explains how to authenticate calls using an Internet Identity-backed identity (e.g., using a logged-in identity in the local environment).",
+        "If Postman is mentioned, documentation clarifies the limitation that canister calls are primarily Candid/agent-based (not conventional REST) and provides an actionable alternative for API testing (dfx calls and/or Candid UI) without introducing unsupported backend services."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/docs/API_REFERENCE.md",
+          "operation": "create",
+          "description": "Create an API reference that maps requested feature concepts to the actual canister methods exposed to the frontend (based on frontend/src/backend.d.ts): authentication/role checks (getCallerUserRole, isCallerAdmin), profile (getCallerUserProfile, saveCallerUserProfile, getUserProfile), lists (addToWatchlist/removeFromWatchlist/getWatchlist; addToFavourites/removeFromFavourites/getFavourites; markAsWatched/getRecentlyWatched), and trailer tracking note (markAsWatched called when trailers are opened). Include brief notes on inputs/outputs at a conceptual level (no REST framing)."
+        },
+        {
+          "path": "frontend/docs/LOCAL_TESTING.md",
+          "operation": "create",
+          "description": "Create a local testing guide using DFX: starting the local replica, deploying canisters, obtaining canister IDs, and testing each key method with at least one concrete dfx canister call example per method group. Include a section explaining how to authenticate calls using an Internet Identity-backed identity in local development (agent identity/dfx identity workflow) and how to use the Candid UI as an alternative testing surface. If Postman is mentioned, clearly state limitations (not conventional REST) and direct users to dfx calls and/or Candid UI instead."
+        },
+        {
+          "path": "frontend/docs/README.md",
+          "operation": "modify",
+          "description": "Add links from the main docs to the new API reference and local testing guide, and include a short \"How to test canister methods\" section that points to dfx/Candid UI (and explicitly avoids introducing any REST server). Reference that authentication and logged-in state follow the selected authorization component’s Internet Identity flow in the app. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

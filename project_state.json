@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Personal Movie Watchlist mobile application with Flutter frontend, Spring Boot REST backend, MySQL database; Google (Gmail) sign-in via Firebase Auth/OAuth2, TMDB movie browsing/search, watchlist/favourites/recently watched tracking, YouTube trailer playback, clean architecture, and full system design + deployment documentation.",
+  "architectural_notes": [
+    "Tech stack: Flutter mobile frontend; Java Spring Boot backend; MySQL DB (managed via HeidiSQL).",
+    "Auth: Google sign-in via Firebase Authentication or OAuth2; backend secured with JWT or OAuth mechanisms.",
+    "External integrations: TMDB API for movies; YouTube for trailers; embedded YouTube player in Flutter.",
+    "Backend architecture: layered controller/service/repository; expose secure REST endpoints.",
+    "Frontend architecture: clean architecture with Provider or Riverpod; support pagination, loading/error states, dark mode.",
+    "Data model includes Users, Movies, Watchlist, Favourites, RecentlyWatched with proper PK/FK relationships and per-user ownership."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-user-authentication-using-internet-identity-and-associate-all-user-specific-data-watchlist-favourites-recently-watched-with-the-authenticated-user-principal",
+      "title": "Implement user authentication using Internet Identity and associate all user-specific data (watchlist, favourites, recently watched) with the authenticated user principal.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-mobile-first-home-screen-that-fetches-movies-from-the-tmdb-api-and-displays-each-movie-s-poster-title-rating-and-release-date-with-search-and-pagination",
+      "title": "Build a mobile-first Home screen that fetches movies from the TMDB API and displays each movie’s poster, title, rating, and release date, with search and pagination.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-movie-card-actions-1-add-to-watchlist-saves-the-selected-movie-into-the-signed-in-user-s-watchlist-in-the-backend-and-updates-the-ui-immediately-2-watch-trailer-opens-an-in-app-trailer-view-using-an-embedded-youtube-player-and-automatically-records-the-movie-in-recently-watched-with-a-timestamp-in-the-backend",
+      "title": "Add movie card actions: (1) “Add to Watchlist” saves the selected movie into the signed-in user’s watchlist in the backend and updates the UI immediately; (2) “Watch Trailer” opens an in-app trailer view using an embedded YouTube player and automatically records the movie in “Recently Watched” with a timestamp in the backend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-category-pages-sections-for-watchlist-favourites-recently-watched-trending-and-genre-based-filtering-action-comedy-horror-etc-including-the-ability-to-add-remove-movies-from-watchlist-and-favourites-and-have-all-changes-persisted-and-reflected-in-the-ui",
+      "title": "Implement category pages/sections for Watchlist, Favourites, Recently Watched, Trending, and Genre-based filtering (Action, Comedy, Horror, etc.), including the ability to add/remove movies from Watchlist and Favourites and have all changes persisted and reflected in the UI.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-dark-mode-support-and-a-smooth-consistent-mobile-ui-using-tailwind-shadcn-components-including-skeleton-loading-states-and-user-friendly-error-messages-in-english",
+      "title": "Add dark mode support and a smooth, consistent mobile UI using Tailwind/Shadcn components, including skeleton/loading states and user-friendly error messages in English.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-project-documentation-inside-the-repo-covering-high-level-architecture-diagram-er-style-data-model-diagram-for-canister-storage-api-method-documentation-frontend-to-canister-tmdb-youtube-integration-notes-folder-structure-overview-and-a-step-by-step-local-deployment-run-guide-for-the-internet-computer-project",
+      "title": "Provide project documentation inside the repo covering: high-level architecture diagram, ER-style data model diagram for canister storage, API method documentation (frontend-to-canister), TMDB/YouTube integration notes, folder structure overview, and a step-by-step local deployment/run guide for the Internet Computer project.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-apply-a-cohesive-visual-theme-for-the-app-ui-colors-typography-spacing-components-suitable-for-a-personal-movie-watchlist-avoiding-a-blue-purple-primary-palette-and-enforce-it-consistently-across-all-screens",
+      "title": "Choose and apply a cohesive visual theme for the app UI (colors, typography, spacing, components) suitable for a personal movie watchlist, avoiding a blue/purple primary palette, and enforce it consistently across all screens.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-documentation-section-that-explicitly-explains-the-project-s-actual-backend-and-data-persistence-model-on-the-internet-computer-motoko-canister-stable-storage-and-clarifies-that-java-spring-boot-mysql-google-oauth-jwt-are-not-part-of-this-codebase",
+      "title": "Add a documentation section that explicitly explains the project’s actual backend and data persistence model on the Internet Computer (Motoko canister + stable storage) and clarifies that Java Spring Boot/MySQL/Google OAuth/JWT are not part of this codebase.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-extend-repo-documentation-with-a-complete-api-reference-and-local-testing-guide-for-the-existing-motoko-canister-methods-that-correspond-to-the-requested-features-authentication-via-internet-identity-watchlist-favourites-recently-watched-trailer-tracking-including-step-by-step-instructions-to-run-locally-and-test-calls",
+      "title": "Extend repo documentation with a complete API reference and local testing guide for the existing Motoko canister methods that correspond to the requested features (authentication via Internet Identity, watchlist, favourites, recently watched, trailer tracking), including step-by-step instructions to run locally and test calls.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Google (Gmail) authentication via Firebase Auth or OAuth2; securely persist authenticated user details in MySQL",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Home screen: fetch and display movies from TMDB API (poster, title, rating, release date) with search",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Movie card actions: Add to Watchlist (per-user) with instant UI update synced to DB",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Watch Trailer: fetch trailer from YouTube and play in-app via embedded YouTube player",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Auto-add watched trailers to Recently Watched with timestamp stored in DB",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Categories & discovery: Watchlist, Favourites, Recently Watched, Trending, and genre-based filtering",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Manage watchlist and favourites (view/add/remove) with database persistence",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Backend: secure REST API with layered architecture (controller/service/repository) and JWT/OAuth security",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Backend: full CRUD operations for users and movie lists (watchlist/favourites/recently watched)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Database design: tables Users, Movies, Watchlist, Favourites, RecentlyWatched with PK/FK relationships; provide MySQL schema + SQL queries",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Flutter app architecture: clean architecture + state management (Provider or Riverpod), loading/error handling, pagination, dark mode, smooth UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Project documentation deliverables: architecture diagram, ER diagram, REST API docs, frontend/backend folder structure, step-by-step guide, deployment instructions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Create Motoko backend data models and stable storage for Users (by principal), Movies (keyed by TMDB id), and per-user lists: Watchlist, Favourites, Recently Watched (including a timestamp). Provide CRUD methods for adding/removing/listing items and for recording a movie as recently watched.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Provide a complete Spring Boot backend project structure (GitHub-ready/ZIP-ready) including controller/service/repository layers, entities, security configuration (JWT or OAuth2), and REST endpoints for Google login + watchlist/favourites/recently watched/trailer tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Add local setup and developer docs: MySQL schema SQL scripts; HeidiSQL setup; importing into IntelliJ/Eclipse; running the backend locally; Postman collection/testing steps; and Flutter↔backend connection/configuration guidance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Implement durable ‘database-like’ persistence for user profiles and user lists in the Motoko backend by moving in-memory Maps to stable storage with safe upgrade support, so watchlist/favourites/recently watched data persists across canister upgrades.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Personal Movie Watchlist Mobile Application",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

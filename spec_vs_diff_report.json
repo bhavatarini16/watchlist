@@ -1,0 +1,62 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T17:08:34.712Z",
+  "summary": "Docs for IC/Motoko backend and out-of-scope technologies were added, and a migration hook/file was introduced. However, the diff summary does not provide clear evidence that user data/maps are actually stored in stable storage (persisting across upgrades), and the new API/testing docs appear truncated so key REQ-10 acceptance details (dfx call examples per method + Internet Identity-backed auth steps) cannot be verified from the provided excerpts.",
+  "missing_requirements": [
+    {
+      "id": "REQ-10",
+      "requirement": "Extend repo documentation with a complete API reference and local testing guide for existing Motoko canister methods, including step-by-step DFX local run instructions and at least one concrete dfx invocation example for each key method with guidance on authenticating via Internet Identity-backed identity.",
+      "reason": "Although new docs files were added, the provided diff content is heavily truncated and does not show the required complete per-method `dfx canister call ...` examples nor the Internet Identity-backed local authentication workflow. From the excerpt, API_REFERENCE.md shows only the start of one method, and LOCAL_TESTING.md stops at the beginning of setup steps.",
+      "evidence": [
+        "frontend/docs/API_REFERENCE.md",
+        "frontend/docs/LOCAL_TESTING.md"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Implement durable persistence for user profiles and user lists by moving in-memory Maps to stable storage with safe upgrade support so data persists across canister upgrades.",
+      "reason": "backend/main.mo excerpt still shows `let movies = Map.empty...`, `let userProfiles = Map.empty...`, and `let users = Map.empty...` with no visible `stable var` usage or stable-serialization pattern in the shown portion. While a migration hook and `backend/migration.mo` were added, the diff summary does not provide evidence that watchlist/favourites/recentlyWatched/userProfiles are actually stored in stable memory and survive upgrades.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Expanded UserProfile schema to include `avatarUrl` and `bio` fields (and corresponding frontend change to send these fields).",
+      "reason": "The BuildRequest focuses on persistence and developer docs for existing flows; it does not request a user profile schema expansion. The diff adds new fields and a migration to populate them with defaults.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx"
+      ]
+    },
+    {
+      "description": "Updated/added a project state summary that still describes a Flutter frontend, Spring Boot REST backend, MySQL, and Google sign-in via Firebase/OAuth2.",
+      "reason": "The BuildRequest explicitly constrains the project to Motoko/Internet Identity and says Spring Boot/MySQL/Google OAuth/JWT are out of scope; modifying project_state.json to include those items is not requested and appears contradictory to the new documentation.",
+      "evidence": [
+        "project_state.json"
+      ]
+    },
+    {
+      "description": "Added/modified `frontend-file-summaries.txt` containing an inventory of frontend files and descriptions.",
+      "reason": "Not requested by any requirement; appears to be auxiliary metadata rather than persistence/docs deliverables.",
+      "evidence": [
+        "frontend-file-summaries.txt"
+      ]
+    }
+  ],
+  "confidence": 0.6,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/docs/API_REFERENCE.md",
+    "frontend/docs/LOCAL_TESTING.md",
+    "frontend/docs/README.md",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "project_state.json"
+  ]
+}
